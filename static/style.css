@@ -1,0 +1,115 @@
+/* ------------------- General ------------------- */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+  color: #333;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h5 {
+  font-weight: 600;
+}
+
+/* ------------------- Navbar ------------------- */
+.navbar {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.navbar-brand {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ------------------- Cards ------------------- */
+.card {
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.card-header {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* ------------------- Table ------------------- */
+table {
+  border-radius: 10px;
+  overflow: hidden;
+  table-layout: fixed;
+  word-wrap: break-word;
+}
+
+th, td {
+  vertical-align: middle !important;
+}
+
+/* Status row colors */
+tr.treating td { background-color: #d1f7d1; font-weight: 600; }
+tr.waiting td { background-color: #fff3cd; }
+tr.paused td { background-color: #e2e3e5; }
+tr.completed td { background-color: #d6d8d9; text-decoration: line-through; }
+
+/* Table hover */
+table tbody tr:hover {
+  background-color: #d0e9ff;
+  cursor: pointer;
+}
+
+/* ------------------- Buttons ------------------- */
+.btn {
+  border-radius: 50px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ------------------- Inputs ------------------- */
+input.form-control {
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  transition: 0.3s;
+}
+
+input.form-control:focus {
+  box-shadow: 0 0 10px rgba(0,123,255,0.3);
+  border-color: #007bff;
+}
+
+/* ------------------- Progress Bar ------------------- */
+.progress {
+  height: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e9ecef;
+  margin-top: 5px;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #28a745, #85e085);
+  font-weight: 600;
+  color: #fff;
+  transition: width 0.5s ease-in-out;
+}
+
+/* ------------------- Priority Colors ------------------- */
+td[style*="color:red"] { font-weight: 700; }
+td[style*="color:orange"] { font-weight: 600; }
+
+/* ------------------- Footer ------------------- */
+footer {
+  background: #f8f9fa;
+  font-size: 0.9rem;
+  padding: 15px 0;
+  text-align: center;
+  color: #6c757d;
+  border-top: 1px solid #e9ecef;
+}

@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row g-4">
+
+  <!-- Left Panel: Add Patient & Current Treatment -->
+  <div class="col-md-5">
+    <!-- Add Patient Card -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">➕ Add New Patient</div>
+      <div class="card-body">
+        <form id="addForm">
+          <div class="mb-3">
+            <label class="form-label">Patient Name</label>
+            <input id="name" type="text" class="form-control" placeholder="Enter name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Treatment Time (min)</label>
+            <input id="burst" type="number" min="1" value="3" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Priority (1 = Critical)</label>
+            <input id="priority" type="number" min="1" value="3" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-success w-100 mb-2">Add Patient</button>
+          <div class="d-flex justify-content-between">
+            <button type="button" id="btnStart" class="btn btn-primary">▶ Start</button>
+            <button type="button" id="btnStop" class="btn btn-danger">⏹ Stop</button>
+          </div>
+          <button type="button" id="btnReset" class="btn btn-warning w-100 mt-2">🗑 Reset All Data</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Current Treatment Card -->
+    <div class="card mt-4 shadow-sm">
+      <div class="card-header bg-info text-white">Current Treatment</div>
+      <div class="card-body text-center">
+        <h5 id="treatingArea" class="text-muted">No patient being treated</h5>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel: Patient Queue -->
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">Patient Queue (Live)</div>
+      <div class="card-body">
+        <table class="table table-hover text-center" id="queueTable">
+          <thead class="table-primary">
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Remaining</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="text-muted small">Updates every 1 second.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card shadow-sm">
+      <div class="card-header bg-warning text-white">Dashboard</div>
+      <div class="card-body">
+        <canvas id="dashboardChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card shadow-sm">
+      <div class="card-header bg-info text-white">Patient Trend Over Time</div>
+      <div class="card-body">
+        <canvas id="lineChart" height="100"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+{% endblock %}
